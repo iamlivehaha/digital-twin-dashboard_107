@@ -10,6 +10,9 @@ import AlarmPanel from './components/AlarmPanel.vue'
 import FactoryMonitor from './components/FactoryMonitor.vue'
 import LineMonitor from './components/LineMonitor.vue'
 import WorkstationMonitor from './components/WorkstationMonitor.vue'
+import DeviceMonitor from './components/DeviceMonitor.vue'
+import QualityMonitor from './components/QualityMonitor.vue'
+import WarehouseMonitor from './components/WarehouseMonitor.vue'
 import BottomNav from './components/BottomNav.vue'
 import { callUE, UE_EVENTS, registerUEInterfaceFunction } from './utils/ue-bridge'
 
@@ -92,23 +95,23 @@ const updateKPIPanel = (data: string | Record<string, any>) => {
 registerUEInterfaceFunction('updateKPIPanel', updateKPIPanel)
 registerUEInterfaceFunction('updateKpiPanel',  updateKPIPanel)
 
-/* ========== 页面切换：驾驶舱 / 厂房监测 / 产线监测 / 工位感知 ========== */
-type PageKey = 'cockpit' | 'building' | 'line' | 'station'
+/* ========== 页面切换：驾驶舱 / 厂房监测 / 产线监测 / 工位感知 / 设备监测 / 质量监控 / 仓储物流 ========== */
+type PageKey = 'cockpit' | 'building' | 'line' | 'station' | 'device' | 'quality' | 'storage'
 const currentPage = ref<PageKey>('cockpit')
 
 const handleNavChange = (key: string) => {
-  if (key === 'cockpit' || key === 'building' || key === 'line' || key === 'station') {
+  if (key === 'cockpit' || key === 'building' || key === 'line' || key === 'station' || key === 'device' || key === 'quality' || key === 'storage') {
     currentPage.value = key
     console.log(`[页面切换] 切换到: ${key}`)
   } else {
-    // 其他 Tab（设备/质量/仓储）暂未实现，保留在驾驶舱并打印提示
+    // 未实现的导航项保留当前页面并打印提示。
     console.log(`[导航] 模块 ${key} 暂未实现，保持当前页面`)
   }
 }
 
 /* ========== UE 端反向控制页面 ========== */
 const switchPage = (page: string) => {
-  if (page === 'cockpit' || page === 'building' || page === 'line' || page === 'station') {
+  if (page === 'cockpit' || page === 'building' || page === 'line' || page === 'station' || page === 'device' || page === 'quality' || page === 'storage') {
     currentPage.value = page
     console.log(`[页面切换] UE 控制切换到: ${page}`)
   }
@@ -190,6 +193,15 @@ onUnmounted(() => {
 
     <!-- 工位感知页 -->
     <WorkstationMonitor v-else-if="currentPage === 'station'" />
+
+    <!-- 设备监测页 -->
+    <DeviceMonitor v-else-if="currentPage === 'device'" />
+
+    <!-- 质量监控页 -->
+    <QualityMonitor v-else-if="currentPage === 'quality'" />
+
+    <!-- 仓储物流页 -->
+    <WarehouseMonitor v-else-if="currentPage === 'storage'" />
 
     <BottomNav />
   </div>

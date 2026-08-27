@@ -4,7 +4,7 @@ import { callUE, UE_EVENTS } from '../utils/ue-bridge'
 
 const props = defineProps<{
   currentTime: Date
-  activePage?: 'cockpit' | 'building' | 'line' | 'station'
+  activePage?: 'cockpit' | 'building' | 'line' | 'station' | 'device' | 'quality' | 'storage'
 }>()
 
 const emit = defineEmits<{
